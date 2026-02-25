@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  users-service:
+    build:
+      context: ./services/users
+    container_name: users-service
+    environment:
+      APP_SQLITE_PATH: /data/app.db
+    ports:
+      - "8001:8001"
+    volumes:
+      - app-data:/data
+
+  todo-service:
+    build:
+      context: ./services/todo
+    container_name: todo-service
+    environment:
+      APP_SQLITE_PATH: /data/app.db
+    ports:
+      - "8002:8002"
+    volumes:
+      - app-data:/data
+
+volumes:
+  app-data:
