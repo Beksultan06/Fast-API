@@ -2,7 +2,6 @@ from pydantic import BaseModel
 
 
 class CreateTodoInput(BaseModel):
-    user_id: str
     title: str
 
 

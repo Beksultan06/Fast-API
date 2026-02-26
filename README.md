@@ -9,7 +9,7 @@
 
 ## Сервисы
 - `users-service` — управление пользователями
-- `todo-service` — todo-листы
+- `todo-service` — todo-листы (требует авторизацию)
 
 ## База данных
 - Используется одна общая SQLite БД для двух сервисов: `data/app.db`.
@@ -51,4 +51,10 @@ make up
 ## Endpoint'ы
 - `GET /health`
 - `GET /api/v1/users` / `POST /api/v1/users` (users-service)
-- `GET /api/v1/todos` / `POST /api/v1/todos` (todo-service)
+- `GET /api/v1/users/{user_id}` (users-service)
+- `GET /api/v1/todos` / `POST /api/v1/todos` (todo-service, только с auth)
+
+## Авторизация todo-service
+- Заголовок `Authorization: Bearer dev-token` (или значение `TODO_API_TOKEN`)
+- Заголовок `X-User-Id: <uuid пользователя>`
+- При каждом запросе `todo-service` проверяет существование пользователя в `users-service`.

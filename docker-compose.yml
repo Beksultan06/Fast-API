@@ -18,6 +18,8 @@ services:
     container_name: todo-service
     environment:
       APP_SQLITE_PATH: /data/app.db
+      USERS_SERVICE_URL: http://users-service:8001
+      TODO_API_TOKEN: dev-token
     ports:
       - "8002:8002"
     volumes:

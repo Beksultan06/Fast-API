@@ -10,9 +10,9 @@ class CreateTodoUseCase:
     def __init__(self, uow_factory: Callable[[], TodoUnitOfWork]) -> None:
         self._uow_factory = uow_factory
 
-    async def execute(self, data: CreateTodoInput) -> TodoOutput:
+    async def execute(self, user_id: UUID, data: CreateTodoInput) -> TodoOutput:
         async with self._uow_factory() as uow:
-            item = TodoItem(id=uuid4(), user_id=UUID(data.user_id), title=data.title)
+            item = TodoItem(id=uuid4(), user_id=user_id, title=data.title)
             await uow.todos.add(item)
             await uow.commit()
 

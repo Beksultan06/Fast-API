@@ -9,9 +9,10 @@ class SQLiteTodoRepository(TodoRepository):
     def __init__(self, conn: sqlite3.Connection) -> None:
         self._conn = conn
 
-    async def list_all(self) -> list[TodoItem]:
+    async def list_all_for_user(self, user_id: UUID) -> list[TodoItem]:
         rows = self._conn.execute(
-            'SELECT id, user_id, title, completed FROM todos ORDER BY rowid DESC'
+            'SELECT id, user_id, title, completed FROM todos WHERE user_id = ? ORDER BY rowid DESC',
+            (str(user_id),),
         ).fetchall()
         return [
             TodoItem(

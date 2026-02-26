@@ -21,7 +21,7 @@ run: install
 	@mkdir -p data
 	@DB_PATH="$(PWD)/data/app.db"; \
 	 (cd services/users && APP_SQLITE_PATH="$$DB_PATH" "$(PWD)/$(VENV_PYTHON)" -m uvicorn src.main:app --reload --port 8001) & \
-	 (cd services/todo && APP_SQLITE_PATH="$$DB_PATH" "$(PWD)/$(VENV_PYTHON)" -m uvicorn src.main:app --reload --port 8002) & \
+	 (cd services/todo && APP_SQLITE_PATH="$$DB_PATH" USERS_SERVICE_URL="http://localhost:8001" TODO_API_TOKEN="dev-token" "$(PWD)/$(VENV_PYTHON)" -m uvicorn src.main:app --reload --port 8002) & \
 	 wait
 
 up:
